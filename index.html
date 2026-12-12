@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NODO — Catálogo</title>
+  <title>NODO — Bienvenidos al Catálogo</title>
   <style>
     :root {
       --ink: #111111;
-      --muted: #777777;
-      --line: #e9e9e9;
-      --bg: #ffffff;
+      --muted: #555555;
+      --line: #e4e6e8;
+      --bg: #f4f5f6;
+      --surface: #ffffff;
       --accent: #8da900;
+      --accent-dark: #748c00;
+      --wa: #1f9d55;
+      --wa-dark: #187d43;
+      --danger: #d93025;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -22,6 +27,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
@@ -33,45 +39,121 @@
       padding: 0 5.5%;
       position: sticky;
       top: 0;
-      background: #ffffff;
-      z-index: 5;
+      background: var(--surface);
+      z-index: 20;
     }
 
     .logo {
       font-size: 25px;
       font-weight: 900;
       letter-spacing: -1.5px;
+      user-select: none;
     }
 
     .logo span {
       color: var(--accent);
     }
 
-    header a {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-header {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid #dddddd;
+      background: var(--surface);
       color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-cart-top {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .btn-cart-top:hover {
+      background: #2b2b2b;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #111111;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
     }
 
     main {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 30px 5.5% 70px;
+      padding: 28px 5.5% 90px;
     }
 
-    .top {
+    .welcome-banner {
+      background: #f7f9f0;
+      border: 1px solid #dfe7c4;
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
     }
 
     h1 {
       font-size: 28px;
-      margin: 0;
+      margin: 0 0 6px;
       letter-spacing: -1px;
+    }
+
+    .welcome-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .count-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid #dfe3d2;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
     .tools {
@@ -82,23 +164,29 @@
     }
 
     input,
-    select {
-      height: 44px;
-      border: 1px solid #dddddd;
-      border-radius: 3px;
+    select,
+    textarea {
+      border: 1px solid #dcdedf;
+      border-radius: 4px;
       padding: 0 13px;
       font-size: 14px;
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink);
+      font-family: inherit;
     }
 
-    input {
+    input,
+    select {
+      height: 44px;
+    }
+
+    #search {
       flex: 1;
-      min-width: 210px;
+      min-width: 220px;
     }
 
     select {
-      min-width: 165px;
+      min-width: 170px;
     }
 
     .grid {
@@ -109,19 +197,31 @@
 
     .card {
       min-width: 0;
-      background: #ffffff;
+      background: var(--surface);
+      border: 1px solid #e6e8ea;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #cfd3d7;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
 
     .photo {
-      height: 240px;
+      height: 235px;
       background: #ffffff;
-      border: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f1f2;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
       padding: 12px;
+      cursor: zoom-in;
     }
 
     .photo img {
@@ -137,7 +237,26 @@
     }
 
     .card:hover .photo img {
-      transform: scale(1.03);
+      transform: scale(1.04);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(17, 17, 17, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .photo:hover .zoom-hint {
+      opacity: 1;
     }
 
     .placeholder {
@@ -150,7 +269,10 @@
     }
 
     .info {
-      padding: 13px 2px 0;
+      padding: 13px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .category {
@@ -158,80 +280,544 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 1.1px;
+      font-weight: 700;
     }
 
     .name {
       font-size: 15px;
-      font-weight: 600;
-      line-height: 1.35;
-      margin: 7px 0 8px;
-      min-height: 40px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 6px 0 6px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
     }
 
     .price {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       margin-bottom: 12px;
     }
 
-    .cta {
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #dddddd;
+      border-radius: 3px;
+      height: 38px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .qty-box button {
+      width: 30px;
+      height: 100%;
+      border: 0;
+      background: #f5f5f5;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-box button:hover {
+      background: #e9e9e9;
+    }
+
+    .qty-box input {
+      width: 44px;
+      height: 100%;
+      border: 0;
+      border-left: 1px solid #eeeeee;
+      border-right: 1px solid #eeeeee;
+      border-radius: 0;
+      text-align: center;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .qty-box input::-webkit-outer-spin-button,
+    .qty-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .btn-add {
+      flex: 1;
+      height: 38px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background: #2f2f2f;
+    }
+
+    .btn-add.added {
+      background: var(--accent);
+      color: #111111;
+    }
+
+    .cta-direct {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--ink);
-      color: #ffffff;
+      background: #f2f3f4;
+      color: var(--ink);
       text-decoration: none;
-      height: 42px;
-      font-size: 12px;
+      height: 34px;
+      border-radius: 3px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.2px;
       transition: background 0.2s ease;
     }
 
-    .cta:hover {
-      background: #333333;
+    .cta-direct:hover {
+      background: #e5e7e9;
     }
 
     .empty {
-      padding: 35px 0;
+      padding: 40px 0;
       color: var(--muted);
       display: none;
+      text-align: center;
     }
 
     footer {
       border-top: 1px solid var(--line);
+      background: var(--surface);
       padding: 24px 5.5%;
       font-size: 12px;
       color: #888888;
       text-align: center;
     }
 
-    @media (max-width: 900px) {
+    /* Botón flotante de carrito */
+    .floating-cart {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 25;
+      background: var(--ink);
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      height: 54px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .floating-cart:hover {
+      transform: translateY(-2px);
+      background: #252525;
+    }
+
+    /* Drawer lateral del carrito */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 430px;
+      max-width: 100vw;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #dddddd;
+      background: #ffffff;
+      border-radius: 4px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 45px 10px;
+      font-size: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 58px;
+      height: 58px;
+      border: 1px solid #eeeeee;
+      border-radius: 4px;
+      object-fit: contain;
+      background: #ffffff;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .cart-item-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-item-sub {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .btn-remove {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .order-notes {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #dddddd;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-notes label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .order-notes input,
+    .order-notes textarea {
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .order-notes textarea {
+      padding: 10px 12px;
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .drawer-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafafa;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 900;
+      margin: 8px 0 14px;
+      color: var(--ink);
+    }
+
+    .btn-wa-order {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-wa-order:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-wa-order:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .btn-clear {
+      width: 100%;
+      margin-top: 8px;
+      height: 34px;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Lightbox con zoom para ver imágenes de cerca */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.9);
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lb-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 60%;
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .lb-stage.zoomed {
+      cursor: grab;
+    }
+
+    .lb-stage.zoomed:active {
+      cursor: grabbing;
+    }
+
+    .lb-stage img {
+      max-width: 88vw;
+      max-height: 66vh;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 10px;
+      transition: transform 0.15s ease-out;
+      transform-origin: center center;
+    }
+
+    .lb-bottom {
+      background: #161616;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .lb-desc {
+      font-size: 15px;
+      color: #e6e6e6;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    @media (max-width: 960px) {
       .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .photo {
-        height: 215px;
+        height: 210px;
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       header {
-        padding: 0 5%;
+        padding: 0 4.5%;
       }
 
       main {
-        padding: 24px 5% 50px;
+        padding: 22px 4.5% 85px;
+      }
+
+      .welcome-banner {
+        padding: 18px;
       }
 
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 11px;
+        gap: 16px 10px;
       }
 
       .photo {
-        height: 175px;
+        height: 168px;
       }
 
       h1 {
@@ -245,22 +831,46 @@
       .price {
         font-size: 17px;
       }
+
+      .qty-box input {
+        width: 36px;
+      }
+
+      .floating-cart {
+        right: 14px;
+        bottom: 14px;
+        height: 48px;
+        padding: 0 16px;
+        font-size: 13px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="logo">NO<span>DO</span></div>
-    <a href="https://wa.me/5492612783614" target="_blank" rel="noopener noreferrer">CONTACTO ↗</a>
+    <div class="header-actions">
+      <a class="btn-header" href="https://wa.me/5492612783614" target="_blank" rel="noopener noreferrer">CONTACTO ↗</a>
+      <button type="button" class="btn-header btn-cart-top" id="openCartTop">
+        🛒 Pedido <span class="badge" id="topBadge">0</span>
+      </button>
+    </div>
   </header>
 
   <main>
-    <div class="top">
-      <h1>Catálogo</h1>
-    </div>
+    <section class="welcome-banner" aria-label="Bienvenida">
+      <div>
+        <span class="welcome-tag">¡Hola! Qué bueno tenerte por acá</span>
+        <h1>¡Bienvenido a NODO!</h1>
+        <p class="welcome-text">
+          Explorá nuestra selección de tecnología, juguetes, juegos, fiesta y accesorios. Tocá cualquier foto para verla bien de cerca, sumá las cantidades que necesites y mandanos tu pedido armado directo por WhatsApp.
+        </p>
+      </div>
+      <div class="count-label" id="countLabel"></div>
+    </section>
 
     <div class="tools">
-      <input id="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+      <input id="search" placeholder="Buscar productos por nombre, detalle o categoría..." aria-label="Buscar productos">
       <select id="category" aria-label="Filtrar por categoría">
         <option value="">Todas las categorías</option>
       </select>
@@ -272,91 +882,651 @@
     </div>
 
     <section class="grid" id="grid"></section>
-    <div class="empty" id="empty">No encontramos productos.</div>
+    <div class="empty" id="empty">No encontramos productos con ese criterio.</div>
   </main>
 
   <footer>NODO · Catálogo de productos · Mendoza</footer>
 
+  <button type="button" class="floating-cart" id="openCartFloat" aria-label="Abrir carrito de pedido">
+    🛒 Ver pedido (<span id="floatCount">0</span>) · <span id="floatTotal">$0</span>
+  </button>
+
+  <!-- Drawer del carrito -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de pedido">
+    <div class="drawer-head">
+      <h2>Tu pedido</h2>
+      <button type="button" class="btn-close" id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+      <div class="order-notes" id="orderNotes" style="display:none;">
+        <label for="clientName">Tu nombre (opcional)</label>
+        <input id="clientName" type="text" placeholder="Ej: Juan Pérez">
+        <label for="clientNote">Aclaraciones del pedido (opcional)</label>
+        <textarea id="clientNote" placeholder="Ej: Colores surtidos, envío a Guaymallén, retiro hoy..."></textarea>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="summary-row">
+        <span>Total de unidades</span>
+        <strong id="summaryUnits">0 u.</strong>
+      </div>
+      <div class="summary-total">
+        <span>Total estimado</span>
+        <span id="summaryTotal">$0</span>
+      </div>
+      <button type="button" class="btn-wa-order" id="sendWhatsAppOrder" disabled>
+        ENVIAR PEDIDO POR WHATSAPP ↗
+      </button>
+      <button type="button" class="btn-clear" id="clearCart" style="display:none;">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <!-- Lightbox con zoom -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="zoomOut">−</button>
+        <button type="button" class="lb-btn" id="zoomReset">100%</button>
+        <button type="button" class="lb-btn" id="zoomIn">+</button>
+        <button type="button" class="lb-btn" id="closeLightbox">✕ Cerrar</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-desc" id="lbDesc"></div>
+      <div class="lb-actions">
+        <span class="lb-price" id="lbPrice"></span>
+        <button type="button" class="btn-add" id="lbAddBtn" style="padding:0 16px;height:40px;">+ Agregar al pedido</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const WHATSAPP_NUMBER = '5492612783614';
+    const STORAGE_KEY = 'nodo_cart_v1';
 
     const products = [
-      {"id":1,"name":"Auriculares inalámbricos I12","price":7000,"category":"Tecnología"},
-      {"id":2,"name":"Drone avión Netmak","price":35800,"category":"Juguetes"},
-      {"id":3,"name":"Juego de tiro al blanco con dardos","price":5500,"category":"Juguetes"},
-      {"id":4,"name":"Squishy cubo","price":6400,"category":"Juguetes"},
-      {"id":5,"name":"Camioneta control remoto Alloy","price":30200,"category":"Juguetes"},
-      {"id":6,"name":"Juego de mini pool blíster","price":3500,"category":"Juguetes"},
-      {"id":7,"name":"Parlante de perro X-10","price":12600,"category":"Tecnología"},
-      {"id":8,"name":"Parlante astronauta X-808","price":12600,"category":"Tecnología"},
-      {"id":9,"name":"Juego Basta","price":14900,"category":"Juegos"},
-      {"id":10,"name":"Sonajero tambor","price":2000,"category":"Juguetes"},
-      {"id":11,"name":"Burbujero Bunch Bubbles","price":21500,"category":"Juguetes"},
-      {"id":12,"name":"Caja combinada x6","price":3800,"category":"Fiesta"},
-      {"id":13,"name":"Puntal de glitter","price":1800,"category":"Fiesta"},
-      {"id":14,"name":"Globo metalizado 6 unidades","price":1400,"category":"Fiesta"},
-      {"id":15,"name":"Globo glitter x3","price":1900,"category":"Fiesta"},
-      {"id":16,"name":"Lanza papelitos","price":2300,"category":"Fiesta"},
-      {"id":17,"name":"Serpentinas","price":2000,"category":"Fiesta"},
-      {"id":18,"name":"Pinta pelos","price":1900,"category":"Fiesta"},
-      {"id":19,"name":"Camioneta control remoto Rock Crawler","price":39400,"category":"Juguetes"},
-      {"id":20,"name":"Parlante auto deportivo","price":25000,"category":"Tecnología"},
-      {"id":21,"name":"Pelota spinner","price":3300,"category":"Juguetes"},
-      {"id":22,"name":"Lanzador X-Shot Excel Xcess Doble Tambor","price":31800,"category":"Juguetes"},
-      {"id":23,"name":"Drone E88","price":33300,"category":"Juguetes"},
-      {"id":24,"name":"Auricular inalámbrico JK604","price":7400,"category":"Tecnología"},
-      {"id":25,"name":"Burbujero pistola","price":10700,"category":"Juguetes"},
-      {"id":26,"name":"Auto Metal Machines 10 unidades","price":36000,"category":"Juguetes"},
-      {"id":27,"name":"Auto Metal Machines 3 unidades","price":11100,"category":"Juguetes"},
-      {"id":28,"name":"Pez transparente LED","price":21000,"category":"Juguetes"},
-      {"id":29,"name":"Disco volador","price":7400,"category":"Juguetes"},
-      {"id":30,"name":"Auto acrobático","price":32000,"category":"Juguetes"},
-      {"id":31,"name":"Caja de juguete doctor","price":18000,"category":"Juguetes"},
-      {"id":32,"name":"Burbujero delfín","price":12200,"category":"Juguetes"},
-      {"id":33,"name":"Drone S62 Max Mini","price":37300,"category":"Juguetes"},
-      {"id":34,"name":"Auto bloques construcción 413 piezas","price":37000,"category":"Juguetes"},
-      {"id":35,"name":"Flotador inflable llama","price":8300,"category":"Verano"},
-      {"id":36,"name":"Mouse pad 80 x 30 cm","price":12500,"category":"Tecnología"},
-      {"id":37,"name":"Pizarra mágica 12 pulgadas","price":5200,"category":"Juguetes"},
-      {"id":38,"name":"Smartwatch NG-23","price":64900,"category":"Tecnología"},
-      {"id":39,"name":"Auricular JK602","price":8300,"category":"Tecnología"},
-      {"id":40,"name":"Teclado gamer retroiluminado Netmak","price":13700,"category":"Tecnología"},
-      {"id":41,"name":"Bloques de construcción 328 piezas","price":37000,"category":"Juguetes"},
-      {"id":42,"name":"Cartas UNO","price":2100,"category":"Juegos"},
-      {"id":43,"name":"Lanzador X-Shot Excel Crusher","price":77900,"category":"Juguetes"},
-      {"id":44,"name":"Walkie talkies infantiles","price":20900,"category":"Juguetes"},
-      {"id":45,"name":"Lanzador Hidrogel eléctrico","price":23800,"category":"Juguetes"},
-      {"id":46,"name":"Muñeca hada princesa voladora","price":9200,"category":"Juguetes"},
-      {"id":47,"name":"Soga para saltar","price":1600,"category":"Juguetes"},
-      {"id":48,"name":"Squishy butter","price":7700,"category":"Juguetes"},
-      {"id":49,"name":"Juego Basta 2.0","price":17800,"category":"Juegos"},
-      {"id":50,"name":"Cámara impresora infantil","price":40700,"category":"Tecnología"},
-      {"id":51,"name":"Auricular manos libres para moto","price":35900,"category":"Tecnología"},
-      {"id":52,"name":"Reloj proyector Labubu","price":10300,"category":"Juguetes"},
-      {"id":53,"name":"Esfera Dragon Ball","price":30200,"category":"Juguetes"},
-      {"id":54,"name":"Cargador power bank","price":15000,"category":"Tecnología"},
-      {"id":55,"name":"Burbujero unicornio","price":13500,"category":"Juguetes"},
-      {"id":56,"name":"Tractor a fricción con troncos","price":9200,"category":"Juguetes"},
-      {"id":57,"name":"Mascota robot control remoto","price":48400,"category":"Juguetes"},
-      {"id":58,"name":"Mate clásico","price":11400,"category":"Accesorios"},
-      {"id":59,"name":"Proyector estrella y luna","price":7600,"category":"Tecnología"},
-      {"id":60,"name":"Consola SUP sin joystick","price":18300,"category":"Tecnología"},
-      {"id":61,"name":"Consola SUP con joystick","price":20300,"category":"Tecnología"},
-      {"id":62,"name":"Removedor de puntos negros","price":11700,"category":"Accesorios"},
-      {"id":63,"name":"Flotador inflable pavo real","price":7500,"category":"Verano"},
-      {"id":64,"name":"Auricular A9 Pro","price":13000,"category":"Tecnología"},
-      {"id":65,"name":"Máquina de burbujas OM","price":81100,"category":"Juguetes"},
-      {"id":66,"name":"Máquina de humo","price":70600,"category":"Fiesta"},
-      {"id":67,"name":"Proton 36 LED RGB","price":19900,"category":"Tecnología"},
-      {"id":68,"name":"Pistola de calor","price":46500,"category":"Herramientas"},
-      {"id":69,"name":"Pizarra mágica 8.5 pulgadas","price":3000,"category":"Juguetes"},
-      {"id":70,"name":"Cámara infantil","price":14900,"category":"Tecnología"},
-      {"id":71,"name":"Parlante K12 con 2 micrófonos","price":12700,"category":"Tecnología"},
-      {"id":72,"name":"Parlante megáfono","price":19600,"category":"Tecnología"},
-      {"id":73,"name":"Pizarra LED 7 colores 20 x 20 cm","price":9800,"category":"Juguetes"},
-      {"id":74,"name":"Set trenzado y bijou","price":14700,"category":"Accesorios"},
-      {"id":75,"name":"Auricular P47","price":6100,"category":"Tecnología"},
-      {"id":76,"name":"Auricular JK610","price":16600,"category":"Tecnología"}
+      {
+        id: 1,
+        name: "Auriculares inalámbricos I12",
+        price: 6900,
+        category: "Tecnología",
+        description: "Auriculares Bluetooth TWS in-ear con control táctil, micrófono incorporado para llamadas y estuche de carga portátil.",
+        image: "https://acdn-us.mitiendanube.com/stores/001/131/056/products/i12sdsdssa1-b80f7ab6e35560771e17163885203622-640-0.png"
+      },
+      {
+        id: 2,
+        name: "Drone avión Netmak",
+        price: 32500,
+        category: "Juguetes",
+        description: "Avión drone de espuma liviana resistente a impactos con luces LED, giros 360° y control remoto inalámbrico.",
+        image: "https://sistemasjunin.com.ar/wp-content/uploads/2026/09/AVION-DRON-NETMAK-NM-FIGHTER-1.jpg"
+      },
+      {
+        id: 3,
+        name: "Juego de tiro al blanco con dardos",
+        price: 5200,
+        category: "Juguetes",
+        description: "Tablero clásico doble faz para colgar con set de dardos de punta metálica incluido, ideal para jugar en familia.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ3G6N7WNS6eyoCLCiW7DvttP2akjsw4svMlt2vjmQWA&s"
+      },
+      {
+        id: 4,
+        name: "Squishy cubo",
+        price: 6200,
+        category: "Juguetes",
+        description: "Cubo antiestrés de textura suave y relleno sensorial con bolitas de colores que recupera su forma al apretarlo.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNCWqHU9_iAoQ2BLRwfYRCtYYLaaPkHx9JGotAEOzuWg&s"
+      },
+      {
+        id: 6,
+        name: "Juego de mini pool blíster",
+        price: 3500,
+        category: "Juguetes",
+        description: "Mesa de billar compacta de escritorio con tacos, triángulo y bolas completas para partidas rápidas.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_714437-MLA47992115065_102021-O.webp"
+      },
+      {
+        id: 7,
+        name: "Parlante de perro X-10",
+        price: 11900,
+        category: "Tecnología",
+        description: "Parlante portátil inalámbrico con diseño de bulldog con lentes, sonido potente, Bluetooth, USB y batería recargable.",
+        image: "https://inovaarg.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-04-at-5.47.18-PM-1.webp"
+      },
+      {
+        id: 8,
+        name: "Parlante astronauta X-808",
+        price: 12900,
+        category: "Tecnología",
+        description: "Parlante Bluetooth con figura de astronauta e iluminación LED RGB en el visor, ideal para escritorio o mesa de luz.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE4biFV6wIDUzPUYluACuce-TAWu2VZO4mryVgpIx4Ig&s"
+      },
+      {
+        id: 9,
+        name: "Juego Basta",
+        price: 15200,
+        category: "Juegos",
+        description: "Juego de mesa grupal de agilidad mental con ruleta de letras, temporizador y tarjetas temáticas para responder rápido.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhrRTv7imnHGcYiW2qZQZt5K0bFji5zgjKiB_2HyHHHQ&s=10"
+      },
+      {
+        id: 10,
+        name: "Sonajero tambor",
+        price: 2000,
+        category: "Juguetes",
+        description: "Sonajero infantil tipo tambor giratorio con diseños de animalitos y colores llamativos que estimulan la audición.",
+        image: "https://ewnlniztrghspdsskwra.supabase.co/storage/v1/object/public/imagenes/productos/images/20260814_232938_409c84ab.webp?"
+      },
+      {
+        id: 11,
+        name: "Burbujero Bunch Bubbles",
+        price: 19900,
+        category: "Juguetes",
+        description: "Pistola lanzaburbujas motorizada de alto caudal con frasco de solución jabonosa incluida para juegos al aire libre.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSLJUzjQlSZnKQZpHHl1S1DVK_HOmlH554tc904TNGrg&s"
+      },
+      {
+        id: 12,
+        name: "Caja combinada x6",
+        price: 3900,
+        category: "Fiesta",
+        description: "Set de 6 esferas decorativas surtidas con acabado brillante y glitter para ambientación de fiestas y eventos.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx8o1GN2Y2IaJu8ARrJtYcGOWqV5P_QAYH9SQfK-iqbQ&s"
+      },
+      {
+        id: 13,
+        name: "Puntal de glitter",
+        price: 1800,
+        category: "Fiesta",
+        description: "Adorno puntal decorativo con acabado brillante en glitter para coronar árboles y centros festivos.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_914635-MLA83783838792_042025-O.webp"
+      },
+      {
+        id: 14,
+        name: "Globo metalizado 6 unidades",
+        price: 1500,
+        category: "Fiesta",
+        description: "Pack de 6 esferas decorativas con terminación metalizada brillante listas para colgar.",
+        image: "https://acdn-us.mitiendanube.com/stores/003/309/006/products/01_blanca_3estuches_1200-76dc6992d8bd15443217962498634734-1024-1024.webp"
+      },
+      {
+        id: 15,
+        name: "Globo glitter x3",
+        price: 2000,
+        category: "Fiesta",
+        description: "Blíster de 3 esferas decorativas de 5 cm recubiertas en glitter brillante en colores variados.",
+        image: "https://bazarahorro.com.ar/wp-content/uploads/2026/10/Bola-Navidena-5CM-Con-Glitter.png"
+      },
+      {
+        id: 16,
+        name: "Lanza papelitos",
+        price: 2300,
+        category: "Fiesta",
+        description: "Tubo lanzaconfeti accionado por aire comprimido con papelitos multicolor para celebraciones y cumpleaños.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_638341-MLA103627567250_012026-O.webp"
+      },
+      {
+        id: 17,
+        name: "Serpentinas",
+        price: 2100,
+        category: "Fiesta",
+        description: "Aerosol de serpentina en espuma de colores vivos para cotillón, carnaval y fiestas.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_795622-MLA31020450944_062019-O.webp"
+      },
+      {
+        id: 18,
+        name: "Pinta pelos",
+        price: 2000,
+        category: "Fiesta",
+        description: "Spray temporal de color para cabello lavable con agua, ideal para disfraces, eventos y cotillón.",
+        image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSOUhARFsmyMV3iHsH-vnMBNbEJQn7PSp5I7XVdafzrsuH1PE2W6i-PeNl9XZsY2_0MWSBE9MeuHH3mFWB8QYehN28XuSdMPqF4jJfYEf3eEe2SNgm3ZAw6lblt"
+      },
+      {
+        id: 20,
+        name: "Parlante auto deportivo",
+        price: 22900,
+        category: "Tecnología",
+        description: "Parlante inalámbrico con diseño de auto deportivo, luces LED, radio FM, entrada USB/TF y sonido estéreo.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_934119-MLA95618781610_102025-O.webp"
+      },
+      {
+        id: 21,
+        name: "Pelota spinner",
+        price: 3300,
+        category: "Juguetes",
+        description: "Esfera fidget giratoria antiestrés con botones presionables de colores para mejorar la concentración.",
+        image: "https://acdn-us.mitiendanube.com/stores/001/203/934/products/1791238414874-436ca876481a1c8a9a17912384735564-640-0.webp"
+      },
+      {
+        id: 22,
+        name: "Lanzador X-Shot Excel Xcess Doble Tambor",
+        price: 29900,
+        category: "Juguetes",
+        description: "Lanzador de dardos de espuma con doble tambor giratorio de 12 dardos de capacidad y recarga rápida.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_869640-MLA88701234276_072025-O.webp"
+      },
+      {
+        id: 23,
+        name: "Drone E88",
+        price: 30500,
+        category: "Juguetes",
+        description: "Drone plegable compacto con control de estabilidad, giros 360°, estuche de transporte y hélices de repuesto.",
+        image: "https://dcdn-us.mitiendanube.com/stores/001/015/069/products/img_6558-e9f9a227c489bc8aba17951992309970-1024-1024.webp"
+      },
+      {
+        id: 24,
+        name: "Auricular inalámbrico JK604",
+        price: 7200,
+        category: "Tecnología",
+        description: "Auriculares Bluetooth 5.3 con estuche de carga con indicador digital de batería y sonido nítido.",
+        image: "https://acdn-us.mitiendanube.com/stores/005/040/221/products/auricular-bluetooth-in-ear-jk-604-edited-f2867ea5a9ed26e82817616038110028-1024-1024.webp"
+      },
+      {
+        id: 25,
+        name: "Burbujero pistola",
+        price: 10200,
+        category: "Juguetes",
+        description: "Pistola automática de burbujas de 6 salidas con diseño graffiti colorido y botella de líquido incluida.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_928747-MLA104789838506_012026-O.webp"
+      },
+      {
+        id: 26,
+        name: "Auto Metal Machines 10 unidades",
+        price: 32900,
+        category: "Juguetes",
+        description: "Multipack de 10 autos coleccionables de metal fundido escala 1:64 con diseños deportivos y ruedas libres.",
+        image: "https://ferniplastar.vtexassets.com/arquivos/ids/6535335/Auto-Metal-Machines-Multi-Pack--10Un.jpg?v=639316960943070000"
+      },
+      {
+        id: 27,
+        name: "Auto Metal Machines 3 unidades",
+        price: 10500,
+        category: "Juguetes",
+        description: "Set de 3 vehículos metálicos escala 1:64 de alta velocidad compatibles con pistas de lanzamiento.",
+        image: "https://mundojuguete.vtexassets.com/arquivos/ids/271335/1.jpg?v=639167222289000000"
+      },
+      {
+        id: 28,
+        name: "Pez transparente LED",
+        price: 19900,
+        category: "Juguetes",
+        description: "Juguete interactivo con carcasa transparente que deja ver sus engranajes internos en movimiento con luces y sonido.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_681537-MLB106370479540_022026-O.webp"
+      },
+      {
+        id: 29,
+        name: "Disco volador",
+        price: 7400,
+        category: "Juguetes",
+        description: "Spinner volador recargable por USB con luces LED RGB y vuelo estabilizado 360° para jugar en interior o exterior.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwtmsMINNGg3e_Dcnfd0pfmNg5wRmRhxxP2uoM0J5PRoptrwknL9fHwMFY&s=10"
+      },
+      {
+        id: 30,
+        name: "Auto acrobático",
+        price: 29900,
+        category: "Juguetes",
+        description: "Auto stunt a control remoto con rotación 360°, doble cara para seguir rodando tras volcar y batería recargable.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUAKw8oylSpL0TvDWaFq4zn76icni5ON2cY6CLAb7Ekw&s"
+      },
+      {
+        id: 31,
+        name: "Caja de juguete doctor",
+        price: 16900,
+        category: "Juguetes",
+        description: "Valija portátil con forma de mochila con 22 accesorios médicos de juguete para juegos de rol.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_2X_637333-MLA117040392321_092026-O.webp"
+      },
+      {
+        id: 32,
+        name: "Burbujero delfín",
+        price: 11500,
+        category: "Juguetes",
+        description: "Lanzador de burbujas automático con forma de delfín, luces y depósito de líquido en colores pastel.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_726139-MLA90189964103_082025-O.webp"
+      },
+      {
+        id: 33,
+        name: "Drone S62 Max Mini",
+        price: 33900,
+        category: "Juguetes",
+        description: "Mini drone plegable con protectores de hélices, control remoto ergonómico y modo de vuelo estable.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzTij1zmMGQPmeMn_6Rp0-6GAVTJxboONt8-XKSrIRP57pBanjGMurEzNg&s=10"
+      },
+      {
+        id: 34,
+        name: "Auto bloques construcción 413 piezas",
+        price: 34500,
+        category: "Juguetes",
+        description: "Kit de armado de auto deportivo de carreras de 413 bloques encastrables con transformación 2 en 1.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw9W6iMwxldkgtYGhL0iXgAPjvOKOMAUvwEqJunYUdZCr8qMZcut1Fjg0&s=10"
+      },
+      {
+        id: 35,
+        name: "Flotador inflable llama",
+        price: 7900,
+        category: "Verano",
+        description: "Salvavidas inflable infantil con diseño de llama en vinilo resistente para pileta y playa.",
+        image: "https://http2.mlstatic.com/D_Q_NP_2X_626625-MLA113262204888_072026-P.webp"
+      },
+      {
+        id: 36,
+        name: "Mouse pad 80 x 30 cm",
+        price: 11900,
+        category: "Tecnología",
+        description: "Alfombrilla gamer XL de 80 x 30 cm con superficie de deslizamiento rápido, base antideslizante y bordes cosidos.",
+        image: "https://www.mink.com.ar/qloud/ryr/fotos/25599-0.jpg"
+      },
+      {
+        id: 37,
+        name: "Pizarra mágica 12 pulgadas",
+        price: 5200,
+        category: "Juguetes",
+        description: "Tableta LCD de escritura y dibujo de 12 pulgadas con lápiz óptico y botón de borrado instantáneo sin gastar papel.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_912584-MLA88459385375_072025-O.webp"
+      },
+      {
+        id: 38,
+        name: "Smartwatch NG-23",
+        price: 63900,
+        category: "Tecnología",
+        description: "Reloj inteligente deportivo con pantalla táctil HD, notificaciones, monitoreo de actividad física y cargador magnético.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYRxiAhT3cJTo1drXSeBT-dMTCkbGLoXFyfIQ86o2RwJ_XHUXSTXPhmOA&s=10"
+      },
+      {
+        id: 39,
+        name: "Auricular JK602",
+        price: 8000,
+        category: "Tecnología",
+        description: "Auriculares inalámbricos gamer TWS con luces LED en el estuche, baja latencia y micrófono integrado.",
+        image: "https://dcdn-us.mitiendanube.com/stores/004/153/726/products/1000450708-2b097ee98558805bd717822304461361-1024-1024.webp"
+      },
+      {
+        id: 40,
+        name: "Teclado gamer retroiluminado Netmak",
+        price: 13200,
+        category: "Tecnología",
+        description: "Teclado USB de tamaño completo con retroiluminación LED multicolor, teclas de respuesta rápida y distribución en español.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDUjdAvo-0Q59x5rwpzIep6JFvDMNe4EcpAfsGjLIsdvxCd24DkAy63a1l&s=10"
+      },
+      {
+        id: 41,
+        name: "Bloques de construcción 328 piezas",
+        price: 34500,
+        category: "Juguetes",
+        description: "Set de armado de vehículo deportivo gris de 328 piezas con sistema de tracción pull-back.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO7oVEf__ytCKsyThzWg_DirWMH9wNZ9ztzLku2m5vrdFEHxJDmeS-AIk&s=10"
+      },
+      {
+        id: 42,
+        name: "Cartas UNO",
+        price: 2100,
+        category: "Juegos",
+        description: "Mazo clásico de cartas familiares de 108 naipes con cartas especiales de acción para jugar de 2 a 10 personas.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_850604-MLA116028892683_082026-O.webp"
+      },
+      {
+        id: 43,
+        name: "Lanzador X-Shot Excel Crusher",
+        price: 74900,
+        category: "Juguetes",
+        description: "Lanzador tipo ametralladora con cinturón giratorio de 35 dardos, modo ráfaga Slam-Fire y 48 dardos incluidos.",
+        image: "https://mundojuguete.vtexassets.com/arquivos/ids/262784/37324.png?v=639094341544530000"
+      },
+      {
+        id: 44,
+        name: "Walkie talkies infantiles",
+        price: 16100,
+        category: "Juguetes",
+        description: "Par de comunicadores inalámbricos infantiles livianos y fáciles de usar para juegos de exploración.",
+        image: "https://monococojugueterias.com/cdn/shop/files/MONO05651_95a99415-ece5-473b-b51f-fd562461b435.png?v=1785338502&width=713"
+      },
+      {
+        id: 45,
+        name: "Lanzador Hidrogel eléctrico",
+        price: 21500,
+        category: "Juguetes",
+        description: "Lanzador automático de bolitas de hidrogel biodegradables con batería recargable USB y depósito superior.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_939963-MLA109949550788_042026-O.webp"
+      },
+      {
+        id: 46,
+        name: "Muñeca hada princesa voladora",
+        price: 8900,
+        category: "Juguetes",
+        description: "Muñeca hada con sensor infrarrojo de proximidad que levita sobre la palma de la mano, recargable por USB.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_644035-MLA79871072240_102024-O.webp"
+      },
+      {
+        id: 47,
+        name: "Soga para saltar",
+        price: 1600,
+        category: "Juguetes",
+        description: "Cuerda liviana para saltar con mangos anatómicos de plástico resistente en colores flúor.",
+        image: "https://acdn-us.mitiendanube.com/stores/006/468/381/products/f61f42d3-3674-4a1a-9a37-d9f6ddfc6963-467fbec3ce65182ae617654730647513-1024-1024.webp"
+      },
+      {
+        id: 48,
+        name: "Squishy butter",
+        price: 7900,
+        category: "Juguetes",
+        description: "Juguete sensorial antiestrés de retorno lento con diseño de barra de manteca suave al tacto.",
+        image: "https://acdn-us.mitiendanube.com/stores/005/801/341/products/d_nq_np_2x_820460-mla114433383142_082026-f-34801ad29687fcf3cf17866432177060-640-0.webp"
+      },
+      {
+        id: 49,
+        name: "Juego Basta 2.0",
+        price: 16900,
+        category: "Juegos",
+        description: "Edición electrónica renovada del clásico juego de palabras con tablero interactivo, luces y tarjetas de categorías.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_634276-MLA107387209966_032026-O.webp"
+      },
+      {
+        id: 51,
+        name: "Auricular manos libres para moto",
+        price: 32900,
+        category: "Tecnología",
+        description: "Intercomunicador Bluetooth V10 para casco de moto resistente al agua con micrófono y batería de larga duración.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_920996-MLA86464585718_062025-O.webp"
+      },
+      {
+        id: 52,
+        name: "Reloj proyector Labubu",
+        price: 9900,
+        category: "Juguetes",
+        description: "Reloj pulsera digital infantil temático de Labubu que proyecta hasta 24 imágenes diferentes en la pared.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_820945-MLA85597886535_062025-O.webp"
+      },
+      {
+        id: 53,
+        name: "Esfera Dragon Ball",
+        price: 29900,
+        category: "Juguetes",
+        description: "Set coleccionable de las 7 esferas del dragón translúcidas en caja de presentación ilustrada.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRehvvQnepIPdfS4tYYylBEtIPBG8SRW9cZfZ-QDxv7rYL5z24BvdwM-Y4&s=10"
+      },
+      {
+        id: 54,
+        name: "Cargador power bank",
+        price: 14500,
+        category: "Tecnología",
+        description: "Batería portátil con pantalla digital de porcentaje de carga y cables integrados para distintos dispositivos.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnAoEplMBfsfuXfMWllRyZzjANM6PCpy3TI0cjC-meEw&s=10"
+      },
+      {
+        id: 55,
+        name: "Burbujero unicornio",
+        price: 12900,
+        category: "Juguetes",
+        description: "Pistola lanzaburbujas con diseño de unicornio con luces LED y depósito de líquido listo para usar.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_737473-MLA101680659863_122025-O.webp"
+      },
+      {
+        id: 56,
+        name: "Tractor a fricción con troncos",
+        price: 8900,
+        category: "Juguetes",
+        description: "Tractor agrícola con mecanismo a fricción, pala frontal móvil, acoplado desmontable y troncos de carga.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_836460-MLA112074408858_062026-O.webp"
+      },
+      {
+        id: 57,
+        name: "Mascota robot control remoto",
+        price: 44900,
+        category: "Juguetes",
+        description: "Perro robot inteligente de 8 ruedas omnidireccionales capaz de hacer acrobacias, girar y desplazarse en todo terreno.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKT2q4htFu8vwjPmV2FetrnOleukKrVXVPtWO0vxDxBM0SBx41PGvBsw&s=10"
+      },
+      {
+        id: 58,
+        name: "Mate clásico",
+        price: 10900,
+        category: "Accesorios",
+        description: "Mate térmico de acero inoxidable doble pared con bombilla incluida, mantiene la temperatura y no quema.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdihvKujn8jmvxkbCdhkoaFdNN6u66e3CyKGCqfT1JjPJxvJQ6jB9CX_cF&s=10"
+      },
+      {
+        id: 59,
+        name: "Proyector estrella y luna",
+        price: 7500,
+        category: "Tecnología",
+        description: "Velador proyector giratorio de cielo estrellado con distintos modos de color LED, funciona por cable USB.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_777948-MLA107475337997_022026-O.webp"
+      },
+      {
+        id: 60,
+        name: "Consola SUP sin joystick",
+        price: 16900,
+        category: "Tecnología",
+        description: "Consola portátil retro con pantalla LCD a color, 400 juegos clásicos integrados y cable AV para conectar al TV.",
+        image: "https://kolaccesorios.com/wp-content/uploads/2022/08/3.jpg"
+      },
+      {
+        id: 61,
+        name: "Consola SUP con joystick",
+        price: 18900,
+        category: "Tecnología",
+        description: "Consola portátil retro con 400 juegos clásicos más joystick adicional incluido para jugar de a dos jugadores.",
+        image: "https://dcdn-us.mitiendanube.com/stores/006/043/118/products/image-photoroom-2024-12-18t171234-304-9244c2fbb77b72a09e17902798914077-1024-1024.webp"
+      },
+      {
+        id: 62,
+        name: "Removedor de puntos negros",
+        price: 11200,
+        category: "Accesorios",
+        description: "Succionador facial recargable para limpieza profunda de poros con 4 cabezales intercambiables.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_2X_796786-MLA118517373010_102026-F.webp"
+      },
+      {
+        id: 63,
+        name: "Flotador inflable pavo real",
+        price: 7200,
+        category: "Verano",
+        description: "Flotador inflable infantil con diseño de pavo real y manijas laterales de sujeción para mayor seguridad.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_834361-CBT76028245993_042024-O.webp"
+      },
+      {
+        id: 64,
+        name: "Auricular A9 Pro",
+        price: 12900,
+        category: "Tecnología",
+        description: "Auriculares inalámbricos con pantalla táctil inteligente en el estuche para controlar música, volumen y modos.",
+        image: "https://d22fxaf9t8d39k.cloudfront.net/41ee9c1ac7938aa31dd55278b7792879c17fa3747f54732cce458cd6b36aab63153887.jpg"
+      },
+      {
+        id: 65,
+        name: "Máquina de burbujas OM",
+        price: 74900,
+        category: "Juguetes",
+        description: "Máquina profesional de burbujas con luces LED RGB y control remoto para fiestas, salones y eventos.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_956458-MLA104030204922_012026-O.webp"
+      },
+      {
+        id: 66,
+        name: "Máquina de humo",
+        price: 65500,
+        category: "Fiesta",
+        description: "Máquina generadora de humo con iluminación LED RGB integrada y control remoto para fiestas y DJ.",
+        image: "https://nextcell.com.ar/wp-content/uploads/2025/12/13272.jpg"
+      },
+      {
+        id: 67,
+        name: "Proton 36 LED RGB",
+        price: 18900,
+        category: "Tecnología",
+        description: "Tacho reflector par LED de 36 luces RGB multicolor con control remoto y modos audiorítmicos para ambientación.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_953477-MLA118451034365_092026-O.webp"
+      },
+      {
+        id: 68,
+        name: "Pistola de calor",
+        price: 43500,
+        category: "Herramientas",
+        description: "Pistola de aire caliente de 2000W con dos niveles de temperatura y boquilla concentradora para talleres y bricolaje.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_819239-MLA99498311066_112025-O.webp"
+      },
+      {
+        id: 69,
+        name: "Pizarra mágica 8.5 pulgadas",
+        price: 3000,
+        category: "Juguetes",
+        description: "Tableta LCD compacta de 8.5 pulgadas liviana para dibujar, tomar notas rápidas y borrar con un toque.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPanS6JdEwn2RRK5MtdCi6OmV-_sXbXup87K7EUjRaHftH2NEs3iyYMPt8&s=10"
+      },
+      {
+        id: 70,
+        name: "Cámara infantil",
+        price: 14200,
+        category: "Tecnología",
+        description: "Mini cámara digital de fotos y video con funda protectora suave, juegos integrados y batería recargable USB.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdFTLOP8Vfhz85feDMLWzOnnWrk0DhTFmXRJK_PeVXv1ge6Vwvc1CPf6Q&s=10"
+      },
+      {
+        id: 71,
+        name: "Parlante K12 con 2 micrófonos",
+        price: 11900,
+        category: "Tecnología",
+        description: "Amplificador portátil compacto con micrófono vincha manos libres, batería recargable y entrada USB/TF.",
+        image: "https://dcdn-us.mitiendanube.com/stores/002/208/191/products/amplificador-de-voz-portatil-ysd-e-3013-con-microfono-vincha-aur-lfr-ysd-e3013-negro-1-8e17569ab1f72176c617900137219427-480-0.webp"
+      },
+      {
+        id: 72,
+        name: "Parlante megáfono",
+        price: 18200,
+        category: "Tecnología",
+        description: "Lámpara pizarra acrílica luminosa LED con base USB y marcadores de colores para dibujar y dejar mensajes.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_829727-MLA111614328714_062026-O.webp"
+      },
+      {
+        id: 73,
+        name: "Pizarra LED 7 colores 20 x 20 cm",
+        price: 9300,
+        category: "Juguetes",
+        description: "Set creativo de trenzado automático y armado de pulseras con mostacillas, hilos y accesorios.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_697887-MLA110748402583_042026-O.webp"
+      },
+      {
+        id: 74,
+        name: "Set trenzado y bijou",
+        price: 13900,
+        category: "Accesorios",
+        description: "Auriculares vincha inalámbricos Bluetooth con almohadillas acolchadas, radio FM y ranura para tarjeta microSD.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdsYES-jJM2h0BcNhPAr3thdBXhvvOrC8pyGwmcK6P-NZEYrxoxEoqDsw&s=10"
+      },
+      {
+        id: 75,
+        name: "Auricular P47",
+        price: 5900,
+        category: "Tecnología",
+        description: "Auriculares inalámbricos JK610 con pantalla táctil LED en el estuche, reducción de ruido ENC y correa de transporte.",
+        image: "https://http2.mlstatic.com/D_NQ_NP_702688-MLA96316339121_102025-O.webp"
+      }
     ];
 
     const grid = document.getElementById('grid');
@@ -364,6 +1534,23 @@
     const categorySelect = document.getElementById('category');
     const sortSelect = document.getElementById('sort');
     const emptyMessage = document.getElementById('empty');
+    const countLabel = document.getElementById('countLabel');
+
+    let cart = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) cart = JSON.parse(saved) || {};
+    } catch (e) {
+      cart = {};
+    }
+
+    const saveCart = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    };
+
+    const formatPrice = value => '$' + Number(value).toLocaleString('es-AR');
 
     const categories = [...new Set(products.map(p => p.category))].sort();
     categories.forEach(cat => {
@@ -373,11 +1560,27 @@
       categorySelect.appendChild(option);
     });
 
-    const formatPrice = value => '$' + Number(value).toLocaleString('es-AR');
-
-    function buildWhatsAppUrl(product) {
+    function buildSingleWhatsAppUrl(product) {
       const text = `Hola! Quiero consultar este producto: ${product.name}. Precio publicado: ${formatPrice(product.price)}. ¿Tenés stock?`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function addToCart(productId, qty = 1) {
+      const amount = Math.max(1, parseInt(qty, 10) || 1);
+      cart[productId] = (cart[productId] || 0) + amount;
+      saveCart();
+      updateCartUI();
+    }
+
+    function setCartQty(productId, qty) {
+      const amount = parseInt(qty, 10);
+      if (!amount || amount <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = amount;
+      }
+      saveCart();
+      updateCartUI();
     }
 
     function render() {
@@ -386,7 +1589,11 @@
       const sortOrder = sortSelect.value;
 
       const filtered = products.filter(p => {
-        const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
         const matchesCategory = !selectedCategory || p.category === selectedCategory;
         return matchesQuery && matchesCategory;
       });
@@ -397,22 +1604,36 @@
         filtered.sort((a, b) => b.price - a.price);
       }
 
+      countLabel.textContent = `${filtered.length} producto${filtered.length === 1 ? '' : 's'}`;
+
       grid.innerHTML = filtered.map(p => `
         <article class="card">
-          <div class="photo">
+          <div class="photo" data-open-lb="${p.id}" title="Clic para ampliar imagen">
             <img
-              src="img/${p.id}.jpg"
+              src="${p.image || ''}"
               alt="${p.name}"
               loading="lazy"
               onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
             >
             <span class="placeholder">NODO · ${p.category}</span>
+            <span class="zoom-hint">🔍 Ampliar</span>
           </div>
           <div class="info">
             <div class="category">${p.category}</div>
             <div class="name">${p.name}</div>
+            <p class="desc">${p.description}</p>
             <div class="price">${formatPrice(p.price)}</div>
-            <a class="cta" target="_blank" rel="noopener noreferrer" href="${buildWhatsAppUrl(p)}">CONSULTAR PRODUCTO ↗</a>
+            <div class="card-actions">
+              <div class="qty-row">
+                <div class="qty-box">
+                  <button type="button" data-card-dec="${p.id}" aria-label="Restar cantidad">−</button>
+                  <input type="number" min="1" max="999" value="1" id="qty-${p.id}" aria-label="Cantidad">
+                  <button type="button" data-card-inc="${p.id}" aria-label="Sumar cantidad">+</button>
+                </div>
+                <button type="button" class="btn-add" data-add="${p.id}">+ AGREGAR</button>
+              </div>
+              <a class="cta-direct" target="_blank" rel="noopener noreferrer" href="${buildSingleWhatsAppUrl(p)}">Consultar unidad ↗</a>
+            </div>
           </div>
         </article>
       `).join('');
@@ -420,12 +1641,314 @@
       emptyMessage.style.display = filtered.length ? 'none' : 'block';
     }
 
+    grid.addEventListener('click', e => {
+      const decBtn = e.target.closest('[data-card-dec]');
+      if (decBtn) {
+        const inp = document.getElementById(`qty-${decBtn.dataset.cardDec}`);
+        inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+        return;
+      }
+
+      const incBtn = e.target.closest('[data-card-inc]');
+      if (incBtn) {
+        const inp = document.getElementById(`qty-${incBtn.dataset.cardInc}`);
+        inp.value = Math.min(999, (parseInt(inp.value, 10) || 1) + 1);
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const id = Number(addBtn.dataset.add);
+        const inp = document.getElementById(`qty-${id}`);
+        const qty = Math.max(1, parseInt(inp.value, 10) || 1);
+        addToCart(id, qty);
+        inp.value = 1;
+
+        const original = addBtn.textContent;
+        addBtn.textContent = '✓ AGREGADO';
+        addBtn.classList.add('added');
+        setTimeout(() => {
+          addBtn.textContent = original;
+          addBtn.classList.remove('added');
+        }, 700);
+        return;
+      }
+
+      const photoBox = e.target.closest('[data-open-lb]');
+      if (photoBox) {
+        const id = Number(photoBox.dataset.openLb);
+        openLightbox(id);
+      }
+    });
+
+    const cartDrawer = document.getElementById('cartDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const cartItemsEl = document.getElementById('cartItems');
+    const orderNotesEl = document.getElementById('orderNotes');
+    const topBadge = document.getElementById('topBadge');
+    const floatCount = document.getElementById('floatCount');
+    const floatTotal = document.getElementById('floatTotal');
+    const summaryUnits = document.getElementById('summaryUnits');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const sendWhatsAppOrderBtn = document.getElementById('sendWhatsAppOrder');
+    const clearCartBtn = document.getElementById('clearCart');
+
+    function openCart() {
+      cartDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    document.getElementById('openCartTop').addEventListener('click', openCart);
+    document.getElementById('openCartFloat').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    drawerBackdrop.addEventListener('click', closeCart);
+
+    function updateCartUI() {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => {
+          const product = products.find(p => p.id === Number(id));
+          return product ? { product, qty } : null;
+        })
+        .filter(Boolean);
+
+      const totalUnits = entries.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = entries.reduce((acc, item) => acc + item.product.price * item.qty, 0);
+
+      topBadge.textContent = totalUnits;
+      floatCount.textContent = totalUnits;
+      floatTotal.textContent = formatPrice(totalAmount);
+      summaryUnits.textContent = `${totalUnits} u.`;
+      summaryTotal.textContent = formatPrice(totalAmount);
+
+      const hasItems = entries.length > 0;
+      sendWhatsAppOrderBtn.disabled = !hasItems;
+      clearCartBtn.style.display = hasItems ? 'block' : 'none';
+      orderNotesEl.style.display = hasItems ? 'flex' : 'none';
+
+      if (!hasItems) {
+        cartItemsEl.innerHTML = `
+          <div class="cart-empty">
+            Tu carrito está vacío.<br><br>
+            Elegí las cantidades en cada producto y armá tu pedido para enviarlo directo por WhatsApp.
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsEl.innerHTML = entries.map(({ product, qty }) => `
+        <div class="cart-item">
+          <img class="cart-item-img" src="${product.image || ''}" alt="${product.name}" onerror="this.style.visibility='hidden'">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${product.name}</div>
+            <div class="cart-item-unit">${formatPrice(product.price)} c/u</div>
+            <div class="cart-item-controls">
+              <div class="qty-box" style="height:32px;">
+                <button type="button" data-cart-dec="${product.id}">−</button>
+                <input type="number" min="1" max="999" value="${qty}" data-cart-input="${product.id}">
+                <button type="button" data-cart-inc="${product.id}">+</button>
+              </div>
+              <span class="cart-item-sub">${formatPrice(product.price * qty)}</span>
+              <button type="button" class="btn-remove" data-cart-del="${product.id}" title="Quitar">Quitar</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    cartItemsEl.addEventListener('click', e => {
+      const dec = e.target.closest('[data-cart-dec]');
+      if (dec) {
+        const id = Number(dec.dataset.cartDec);
+        setCartQty(id, (cart[id] || 1) - 1);
+        return;
+      }
+      const inc = e.target.closest('[data-cart-inc]');
+      if (inc) {
+        const id = Number(inc.dataset.cartInc);
+        setCartQty(id, (cart[id] || 0) + 1);
+        return;
+      }
+      const del = e.target.closest('[data-cart-del]');
+      if (del) {
+        const id = Number(del.dataset.cartDel);
+        setCartQty(id, 0);
+      }
+    });
+
+    cartItemsEl.addEventListener('change', e => {
+      const inp = e.target.closest('[data-cart-input]');
+      if (inp) {
+        const id = Number(inp.dataset.cartInput);
+        setCartQty(id, inp.value);
+      }
+    });
+
+    clearCartBtn.addEventListener('click', () => {
+      cart = {};
+      saveCart();
+      updateCartUI();
+    });
+
+    sendWhatsAppOrderBtn.addEventListener('click', () => {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => {
+          const product = products.find(p => p.id === Number(id));
+          return product ? { product, qty } : null;
+        })
+        .filter(Boolean);
+
+      if (!entries.length) return;
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientNote = document.getElementById('clientNote').value.trim();
+
+      let totalUnits = 0;
+      let totalAmount = 0;
+
+      const lines = entries.map(({ product, qty }, idx) => {
+        const sub = product.price * qty;
+        totalUnits += qty;
+        totalAmount += sub;
+        return `${idx + 1}. *${product.name}* x${qty} u. (${formatPrice(product.price)} c/u) = *${formatPrice(sub)}*`;
+      });
+
+      let msg = `Hola NODO! Quiero hacer el siguiente pedido:\n\n`;
+      if (clientName) msg += `*Nombre:* ${clientName}\n\n`;
+      msg += lines.join('\n');
+      msg += `\n\n*Total unidades:* ${totalUnits} u.`;
+      msg += `\n*Total estimado:* ${formatPrice(totalAmount)}`;
+      if (clientNote) msg += `\n\n*Notas:* ${clientNote}`;
+      msg += `\n\n¿Me confirmás stock y disponibilidad?`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lbStage = document.getElementById('lbStage');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbPrice = document.getElementById('lbPrice');
+    const lbAddBtn = document.getElementById('lbAddBtn');
+    const zoomResetBtn = document.getElementById('zoomReset');
+
+    let currentLbProduct = null;
+    let scale = 1;
+    let posX = 0;
+    let posY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyTransform() {
+      lbImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+      zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+      lbStage.classList.toggle('zoomed', scale > 1);
+    }
+
+    function resetZoom() {
+      scale = 1;
+      posX = 0;
+      posY = 0;
+      applyTransform();
+    }
+
+    function setZoom(newScale) {
+      scale = Math.min(4, Math.max(1, newScale));
+      if (scale === 1) {
+        posX = 0;
+        posY = 0;
+      }
+      applyTransform();
+    }
+
+    function openLightbox(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      currentLbProduct = product;
+      lbTitle.textContent = product.name;
+      lbDesc.textContent = product.description;
+      lbPrice.textContent = formatPrice(product.price);
+      lbImg.src = product.image || '';
+      lbImg.alt = product.name;
+      resetZoom();
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      currentLbProduct = null;
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('zoomIn').addEventListener('click', () => setZoom(scale + 0.5));
+    document.getElementById('zoomOut').addEventListener('click', () => setZoom(scale - 0.5));
+    zoomResetBtn.addEventListener('click', resetZoom);
+
+    lbAddBtn.addEventListener('click', () => {
+      if (!currentLbProduct) return;
+      addToCart(currentLbProduct.id, 1);
+      const prev = lbAddBtn.textContent;
+      lbAddBtn.textContent = '✓ Agregado';
+      setTimeout(() => {
+        lbAddBtn.textContent = prev;
+      }, 700);
+    });
+
+    lbStage.addEventListener('wheel', e => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.35 : -0.35;
+      setZoom(scale + delta);
+    }, { passive: false });
+
+    lbImg.addEventListener('dblclick', () => {
+      setZoom(scale > 1 ? 1 : 2.2);
+    });
+
+    lbStage.addEventListener('mousedown', e => {
+      if (scale <= 1) return;
+      isDragging = true;
+      startX = e.clientX - posX;
+      startY = e.clientY - posY;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      posX = e.clientX - startX;
+      posY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lbStage && scale === 1) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) closeLightbox();
+        if (cartDrawer.classList.contains('open')) closeCart();
+      }
+    });
+
     [searchInput, categorySelect, sortSelect].forEach(el => {
       el.addEventListener('input', render);
       el.addEventListener('change', render);
     });
 
     render();
+    updateCartUI();
   </script>
 </body>
 </html>
